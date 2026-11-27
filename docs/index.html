@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Portfólio do Prontuário Eletrônico para Clínica de Fisioterapia, projeto de extensão em Engenharia de Software.">
+<title>Prontuário Eletrônico de Fisioterapia</title>
+<style>
+:root { color-scheme: light; --ink:#153237; --muted:#405d60; --paper:#f6faf8; --green:#005b4d; --line:#c5ded6; }
+* { box-sizing:border-box; }
+body { margin:0; background:var(--paper); color:var(--ink); font:1rem/1.6 system-ui,sans-serif; }
+.wrap { width:min(70rem, 100% - 3rem); margin:auto; }
+header { background:#063e36; color:white; padding:clamp(3rem,9vw,7rem) 0; }
+header p { max-width:40rem; color:#d5eee7; }
+.eyebrow { font-size:.85rem; font-weight:700; letter-spacing:.09em; text-transform:uppercase; }
+h1,h2,h3 { line-height:1.15; }
+h1 { font-size:clamp(2.25rem,6vw,4.75rem); max-width:17ch; margin:.6rem 0 1.2rem; }
+h2 { font-size:clamp(1.6rem,4vw,2.5rem); margin:0 0 1rem; }
+h3 { margin:0 0 .6rem; }
+a { color:var(--green); text-underline-offset:.2em; }
+a:focus-visible { outline:3px solid #a85b00; outline-offset:4px; }
+.actions { display:flex; flex-wrap:wrap; gap:.8rem; margin-top:1.5rem; }
+.actions a { display:inline-block; background:#e0f6ed; color:#063e36; padding:.65rem 1rem; border-radius:.5rem; font-weight:700; }
+section { padding:2.8rem 0; border-bottom:1px solid var(--line); }
+section p { max-width:70ch; color:var(--muted); }
+.grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,17rem),1fr)); gap:1rem; }
+article { border:1px solid var(--line); border-radius:.75rem; background:white; padding:1.3rem; }
+article p { margin:0; }
+li + li { margin-top:.4rem; }
+footer { padding:1.5rem 0; }
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <p class="eyebrow">Projeto de extensão · Engenharia de Software</p>
+    <h1>Prontuário Eletrônico de Fisioterapia</h1>
+    <p>Cadastro, histórico de atendimentos e supervisão de evoluções em um só lugar para uma clínica-escola de fisioterapia.</p>
+    <nav class="actions" aria-label="Links do projeto">
+      <a href="https://github.com/SHONISX/Prontuario-eletronico-fisioterapia-">Ver código-fonte</a>
+      <a href="https://github.com/SHONISX/Prontuario-eletronico-fisioterapia-/blob/main/README.md">Instruções de execução</a>
+    </nav>
+  </div>
+</header>
+<main class="wrap">
+  <section aria-labelledby="objetivo">
+    <h2 id="objetivo">Objetivo do projeto</h2>
+    <p>Organizar o acompanhamento fisioterapêutico do paciente e facilitar a comunicação entre aluno e professor. Os comentários ficam vinculados à evolução que motivou a orientação, preservando o contexto do atendimento.</p>
+  </section>
+  <section aria-labelledby="funcoes">
+    <h2 id="funcoes">Funcionalidades</h2>
+    <div class="grid">
+      <article><h3>Colaboradores</h3><p>Login com perfis Professor e Aluno. O Professor tem acesso ao cadastro de colaboradores.</p></article>
+      <article><h3>Pacientes</h3><p>Cadastro, listagem e consulta por ID para acessar o prontuário e os dados do acompanhamento.</p></article>
+      <article><h3>Evoluções e comentários</h3><p>Registro de evoluções por paciente e consulta de comentários associados a cada atendimento.</p></article>
+    </div>
+  </section>
+  <section aria-labelledby="fluxo">
+    <h2 id="fluxo">Como funciona</h2>
+    <ol>
+      <li>O colaborador entra com seu perfil e localiza ou cadastra o paciente.</li>
+      <li>O atendimento é registrado como uma evolução no histórico do paciente.</li>
+      <li>O professor consulta a evolução e registra sua orientação como comentário.</li>
+    </ol>
+  </section>
+  <section aria-labelledby="tecnologia">
+    <h2 id="tecnologia">Tecnologias e execução</h2>
+    <p>A interface usa HTML, CSS e JavaScript. O servidor usa Java SE com HttpServer e se conecta ao MySQL via JDBC. A aplicação roda localmente, com o servidor iniciado pelo VS Code e a interface aberta pelo Live Server.</p>
+    <p><a href="https://github.com/SHONISX/Prontuario-eletronico-fisioterapia-/tree/main/sql">Estrutura do banco de dados</a></p>
+  </section>
+</main>
+<footer class="wrap">Projeto acadêmico de Engenharia de Software</footer>
+</body>
+</html>
