@@ -209,7 +209,7 @@ function salvarEvolucao() {
     };
 
     fetch(
-        "https://prontuario-eletronico-fisioterapia-production.up.railway.app/evolucao",
+        "http://localhost:8080/evolucao",
         {
             method: "POST",
 
@@ -245,7 +245,7 @@ function login() {
     let email = document.getElementById("email").value;
     let senha = document.getElementById("senha").value;
 
-    fetch("https://prontuario-eletronico-fisioterapia-production.up.railway.app/login", {
+    fetch("http://localhost:8080/login",{
         method: "POST",
         headers: {
             "Content-Type": "application/json"
@@ -290,7 +290,7 @@ function login() {
 function listarEvolucoes() {
 
     fetch(
-        "https://prontuario-eletronico-fisioterapia-production.up.railway.app/evolucao?idPaciente="
+        "http://localhost:8080/evolucao?idPaciente="
         + pacienteAtualId
     )
     .then(res => res.json())
@@ -389,7 +389,7 @@ function adicionarComentario(idEvolucao) {
     };
 
     fetch(
-        "https://prontuario-eletronico-fisioterapia-production.up.railway.app/comentario",
+        "http://localhost:8080/comentario",
         {
             method: "POST",
 
@@ -426,7 +426,7 @@ function adicionarComentario(idEvolucao) {
 function listarComentarios(idEvolucao) {
 
     fetch(
-        "https://prontuario-eletronico-fisioterapia-production.up.railway.app/comentario?idEvolucao="
+        "http://localhost:8080/comentario?idEvolucao="
         + idEvolucao
     )
     .then(res => res.json())
@@ -538,7 +538,7 @@ function cadastrarColaborador() {
     }
 
     fetch(
-        "https://prontuario-eletronico-fisioterapia-production.up.railway.app/usuario",
+        "http://localhost:8080/usuario",
         {
             method: "POST",
             headers: {
@@ -582,7 +582,7 @@ function salvarPaciente() {
         condutas: document.getElementById("condutas").value
     };
 
-    fetch("https://prontuario-eletronico-fisioterapia-production.up.railway.app/paciente", {
+    fetch("http://localhost:8080/paciente", {
         method: "POST",
         headers: {"Content-Type": "application/json"},
         body: JSON.stringify(paciente)
@@ -596,7 +596,7 @@ function salvarPaciente() {
 
 function listarPacientes() {
 
-    fetch("https://prontuario-eletronico-fisioterapia-production.up.railway.app/paciente")
+    fetch("http://localhost:8080/paciente")
     .then(res => res.json())
     .then(data => {
 
@@ -638,7 +638,7 @@ function selecionarPorId(id) {
     document.getElementById("pacienteAtual").innerText =
         "Paciente selecionado ID: " + id;
 
-    fetch("https://prontuario-eletronico-fisioterapia-production.up.railway.app/paciente?id=" + id)
+    fetch("http://localhost:8080/paciente?id=" + id)
     .then(res => res.json())
     .then(p => {
 
